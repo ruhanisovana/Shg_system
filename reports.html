@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block body %}<a href="{{url_for('dashboard')}}">← ড্যাশবোর্ড</a><h1>মাসিক রিপোর্ট</h1><section class="panel">{% for r in rows %}{% if loop.changed(r.month) %}<h2>{{r.month|bn_month}}</h2>{% endif %}<div class="line">{{categories[r.entry_type]}} · <b>₹{{r.total|rupees}}</b></div>{% else %}<p>এখনও লেনদেন নেই।</p>{% endfor %}</section>{% endblock %}

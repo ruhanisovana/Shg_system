@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}
+<header><h1>{{group.group_name|bn_group(group.group_name_bn)}}</h1><p class="muted">{{today|bn_date}}</p><p>সংগ্রাহক: <b>{{collector_name|bn_name}}</b> · <a href="{{url_for('logout')}}">লগআউট</a></p></header>
+<section class="stats"><div class="stat"><small>ব্যাংক থেকে মোট ঋণ</small><strong>₹{{bank_total|rupees}}</strong></div><div class="stat"><small>সদস্যদের বাকি আসল</small><strong>₹{{outstanding|rupees}}</strong></div></section>
+<section class="panel"><h2>{{current_month|bn_month}} · সদস্যদের তালিকা</h2><p class="muted">সদস্যের হিসাব দেখুন অথবা নতুন জমা নিন।</p><div class="member-list">
+{% for m in members %}<div class="member"><b>{{m.name|bn_name(m.name_bn)}} ›</b><small>{% if m.id in paid_ids %}এই মাসে জমা নথিভুক্ত হয়েছে{% else %}এই মাসে জমা নথিভুক্ত হয়নি{% endif %}</small><span>বাকি আসল ₹{{[0,m.loan_received-m.principal_paid]|max|rupees}}</span><div class="actions"><a class="button secondary" href="{{url_for('member_detail',member_id=m.id)}}">হিসাব দেখুন</a> <a class="button" href="{{url_for('collect',member_id=m.id)}}">জমা নিন</a></div></div>{% else %}<p>এখনও সদস্য নেই। সদস্য যোগ করুন।</p>{% endfor %}</div></section>
+<nav class="actions"><a class="button secondary" href="{{url_for('members_page')}}">সদস্য পরিচালনা</a><a class="button secondary" href="{{url_for('bank_loans')}}">ব্যাংক ঋণ</a><a class="button secondary" href="{{url_for('reports')}}">মাসিক রিপোর্ট</a><a class="button secondary" href="{{url_for('collectors_page')}}">সংগ্রাহক</a></nav>
+{% endblock %}

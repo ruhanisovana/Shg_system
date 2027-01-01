@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block title %}নতুন দল{% endblock %}
+{% block body %}
+<h1>নতুন দল তৈরি করুন</h1>
+<form method="post" class="panel">
+    <label>দলের নাম
+        <input name="group_name" required>
+    </label>
+    <label>প্রথম সংগ্রাহকের নাম
+        <input name="collector_name" required>
+    </label>
+    <label>মোবাইল নম্বর
+        <input name="collector_phone" type="tel" inputmode="numeric"
+               pattern="[0-9০-৯]{10}" maxlength="10" minlength="10" required>
+    </label>
+    <button type="submit">দল তৈরি করুন</button>
+</form>
+<p><a href="{{ url_for('login') }}">লগইন</a></p>
+{% endblock %}

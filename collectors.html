@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+{% block body %}
+<a href="{{ url_for('dashboard') }}">← ড্যাশবোর্ড</a>
+<h1>সংগ্রাহক পরিচালনা</h1>
+
+<section class="panel">
+    <h2>সংগ্রাহকদের তালিকা</h2>
+    <p>মোট সংগ্রাহক: {{ collectors|length }} জন</p>
+
+    {% for c in collectors %}
+    <div class="collector-item">
+        <p><strong>{{ c.name|bn_name }}</strong></p>
+        <form method="post" action="{{ url_for('update_collector_phone', collector_id=c.id) }}">
+            <label>মোবাইল নম্বর
+                <input name="phone_number" type="tel" inputmode="numeric"
+                       pattern="[0-9০-৯]{10}" maxlength="10" minlength="10"
+                       value="{{ c.phone_number or '' }}"
+                       placeholder="১০ সংখ্যার নম্বর" required>
+            </label>
+            <button type="submit">নম্বর সংরক্ষণ করুন</button>
+        </form>
+    </div>
+    <hr>
+    {% else %}
+    <p>এখনও কোনো সংগ্রাহক নেই।</p>
+    {% endfor %}
+</section>
+
+<section class="panel">
+    <h2>নতুন সংগ্রাহক যোগ করুন</h2>
+    <form method="post" action="{{ url_for('add_collector') }}">
+        <label>নাম
+            <input name="name" required>
+        </label>
+        <label>মোবাইল নম্বর
+            <input name="phone_number" type="tel" inputmode="numeric"
+                   pattern="[0-9০-৯]{10}" maxlength="10" minlength="10" required>
+        </label>
+        <button type="submit">সংগ্রাহক যোগ করুন</button>
+    </form>
+</section>
+{% endblock %}

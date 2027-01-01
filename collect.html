@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block body %}
+<a href="{{url_for('dashboard')}}">← সদস্য তালিকা</a><h1>{{member.name_bn or member.name}}</h1><p class="muted">{{today|bn_date}}</p>
+<section class="stats"><div class="stat"><small>বাকি আসল</small><strong>₹{{[0,member.loan_received-member.principal_paid]|max|rupees}}</strong></div><div class="stat"><small>মোট সঞ্চয়</small><strong>₹{{member.savings_total|rupees}}</strong></div></section>
+<section class="panel"><h2>নতুন জমা</h2><form method="post" action="{{url_for('add_transaction')}}" id="payment"><input type="hidden" name="member_id" value="{{member.id}}">
+<label>সঞ্চয় (₹)<input name="savings" inputmode="decimal" placeholder="না থাকলে ফাঁকা"></label>
+<label>আসল জমা (₹)<input name="principal" inputmode="decimal" placeholder="না থাকলে ফাঁকা"></label>
+<label>প্রকৃত সুদ (₹)<input name="interest" inputmode="decimal" placeholder="না থাকলে ফাঁকা"></label>
+<label>তারিখ<input type="date" name="entry_date" value="{{today}}" required data-bn-date></label><small class="date-preview"></small>
+<label>নোট (ঐচ্ছিক)<input name="note"></label>
+<p>মোট জমা: <strong id="total">₹০.০০</strong></p>
+<button type="submit">জমা সংরক্ষণ ও রসিদ</button></form></section>
+<p><a href="{{url_for('member_detail',member_id=member.id)}}">সম্পূর্ণ হিসাব ও ইতিহাস দেখুন</a></p>
+<script>
+const f=document.getElementById('payment');
+function num(s){return Number(s.trim().replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)))||0;}
+f.addEventListener('input',()=>{let t=['savings','principal','interest'].reduce((a,k)=>a+num(f.elements[k].value),0);document.getElementById('total').textContent='₹'+t.toLocaleString('bn-IN',{minimumFractionDigits:2,maximumFractionDigits:2});});
+f.addEventListener('submit',e=>{let t=['savings','principal','interest'].reduce((a,k)=>a+num(f.elements[k].value),0);if(!confirm('এই সদস্যের মোট '+t.toFixed(2)+' টাকা জমা সংরক্ষণ করবেন?'))e.preventDefault();});
+</script>{% endblock %}

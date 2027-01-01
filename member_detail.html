@@ -1,0 +1,98 @@
+
+{% extends 'base.html' %}
+{% block body %}
+
+<a href="{{url_for('dashboard')}}">← ড্যাশবোর্ড</a>
+
+<h1>{{member.name_bn or member.name}}</h1>
+<p>{{member.phone_number}}</p>
+
+<a class="button" href="{{url_for('collect',member_id=member.id)}}">
+    নতুন জমা
+</a>
+
+<!-- Loan status and latest transaction -->
+
+<section class="panel">
+    <h2>ঋণের অবস্থা</h2>
+
+    {% if allocation <= 0 %}
+        <span class="loan-status no-loan">কোনও ঋণ নেওয়া হয়নি</span>
+    {% elif principal_due <= 0 %}
+        <span class="loan-status paid-loan">ঋণ সম্পূর্ণ পরিশোধ হয়েছে</span>
+    {% else %}
+        <span class="loan-status pending-loan">ঋণ পরিশোধ বাকি আছে</span>
+    {% endif %}
+
+    <div class="line">
+        <small>সর্বশেষ লেনদেনের তারিখ</small>
+
+        {% if history %}
+            <strong>{{history[0].entry_date|bn_date}}</strong>
+        {% else %}
+            <strong>এখনও কোনও লেনদেন নেই</strong>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Total account -->
+
+<h2>মোট হিসাব</h2>
+
+<section class="stats">
+    {% for label,amount in [
+        ('ঋণ পেয়েছেন',allocation),
+        ('মোট সঞ্চয়',savings),
+        ('মোট আসল পরিশোধ',principal_paid),
+        ('মোট জমা সুদ',interest_paid),
+        ('বাকি আসল',principal_due)
+    ] %}
+        <div class="stat">
+            <small>{{label}}</small>
+            <strong>₹{{amount|rupees}}</strong>
+        </div>
+    {% endfor %}
+</section>
+
+<!-- Monthly account -->
+
+<section class="panel">
+    <h2>মাসভিত্তিক হিসাব</h2>
+
+    {% for r in monthly %}
+        <div class="line">
+            <b>{{r.month|bn_month}}</b>
+            <small>সঞ্চয়: ₹{{r.savings|rupees}}</small>
+            <small>আসল জমা: ₹{{r.principal|rupees}}</small>
+            <small>সুদ: ₹{{r.interest|rupees}}</small>
+        </div>
+    {% else %}
+        <p>কোনো জমা নেই।</p>
+    {% endfor %}
+</section>
+
+<!-- Transaction history -->
+
+<details class="panel">
+    <summary>বিস্তারিত লেনদেন দেখুন</summary>
+
+    {% for r in history %}
+        <div class="line">
+            <b>
+                {{categories[r.entry_type]}} · ₹{{r.amount_paise|rupees}}
+            </b>
+
+            <small>
+                {{r.entry_date|bn_date}} · {{r.collector_name}}
+            </small>
+
+            {% if r.note %}
+                <small>{{r.note}}</small>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>কোনো লেনদেন নেই।</p>
+    {% endfor %}
+</details>
+
+{% endblock %}

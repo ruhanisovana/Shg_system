@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}প্রশাসক পুনরুদ্ধার{% endblock %}
+{% block body %}
+<h1>প্রশাসকের মাধ্যমে নম্বর পুনরুদ্ধার</h1>
+<p>দলের নিবন্ধিত প্রশাসক মোবাইল নম্বর দিয়ে সংগ্রাহকের নতুন নম্বর সেট করুন।</p>
+<form method="post" class="panel">
+<label>দলের নাম<input name="group_name" required></label>
+<label>প্রশাসকের নিবন্ধিত মোবাইল নম্বর<input name="admin_phone" type="tel" inputmode="numeric" pattern="[0-9০-৯]{10}" maxlength="10" minlength="10" required></label>
+<label>যে সংগ্রাহকের নম্বর বদলাবেন, তাঁর নাম<input name="collector_name" required></label>
+<label>নতুন মোবাইল নম্বর<input name="new_phone" type="tel" inputmode="numeric" pattern="[0-9০-৯]{10}" maxlength="10" minlength="10" required></label>
+<button type="submit">নম্বর আপডেট করুন</button>
+</form>
+<p><a href="{{ url_for('login') }}">লগইনে ফিরে যান</a></p>
+{% endblock %}

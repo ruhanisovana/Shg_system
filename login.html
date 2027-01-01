@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block title %}লগইন{% endblock %}
+{% block body %}
+<h1>দলে প্রবেশ করুন</h1>
+<form method="post" class="panel">
+    <label>দলের নাম
+        <input name="group_name" required autocomplete="organization">
+    </label>
+    <label>সংগ্রাহকের নাম
+        <input name="collector_name" required autocomplete="name">
+    </label>
+    <label>মোবাইল নম্বর
+        <input name="phone_number" type="tel" inputmode="numeric"
+               pattern="[0-9০-৯]{10}" maxlength="10" minlength="10"
+               placeholder="১০ সংখ্যার মোবাইল নম্বর" required>
+    </label>
+    <button type="submit">লগইন করুন</button>
+</form>
+<p><a href="{{ url_for('setup') }}">নতুন দল তৈরি করুন</a></p>
+{% endblock %}

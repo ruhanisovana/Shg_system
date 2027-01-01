@@ -1,0 +1,40 @@
+:root{font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#18212b;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;font-size:16px;line-height:1.55}.wrap{max-width:850px;margin:auto;padding:16px}
+h1{font-size:1.55rem;margin:8px 0}h2{font-size:1.2rem;margin:0 0 12px}p{margin:8px 0}
+.panel,.stat{background:white;border:1px solid #dce2e8;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 3px #00000008}
+label{display:block;font-weight:600;margin:12px 0}input,select,textarea{display:block;width:100%;font:inherit;padding:12px;border:1px solid #aeb8c2;border-radius:9px;background:#fff;margin-top:5px}
+button,.button{display:inline-block;border:0;border-radius:10px;padding:12px 16px;background:#176b45;color:white;font:inherit;text-decoration:none;font-weight:700;cursor:pointer;margin:5px 4px 5px 0}
+.secondary{background:#e6edf2;color:#17212b}.actions{display:flex;flex-wrap:wrap;gap:5px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{margin:0}.stat small{display:block;color:#596775}.stat strong{font-size:1.2rem;display:block}
+.member-list{display:grid;gap:8px}.member{display:block;background:#f7f9fa;border:1px solid #dce2e8;padding:12px;border-radius:10px;text-decoration:none;color:inherit}.member span,.member small{display:block;color:#52606d}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:580px}th,td{border:1px solid #dce2e8;padding:9px;text-align:left}th{background:#eef2f5}
+.messages{background:#fff2d8;border:1px solid #e7c77b;border-radius:10px;padding:8px 12px;margin-bottom:12px}.recognized{font-weight:600}.muted{color:#5c6873;font-size:.9rem}
+@media(max-width:560px){.three{grid-template-columns:1fr}.wrap{padding:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.line{padding:10px 0;border-bottom:1px solid #dce2e8}.line small,.date-preview{display:block;color:#52606d}.member:hover{border-color:#176b45}.member{padding:15px}.panel{margin:12px 0}.stats{margin:12px 0}button,.button{min-height:44px}.muted{color:#52606d}
+
+
+/* Member loan status */
+
+.loan-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 4px 0 12px;
+}
+
+.no-loan {
+    background: #e6edf2;
+    color: #34495e;
+}
+
+.paid-loan {
+    background: #e2f3e9;
+    color: #176b45;
+}
+
+.pending-loan {
+    background: #fff0d9;
+    color: #925b08;
+}

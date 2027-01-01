@@ -1,0 +1,29 @@
+
+# Database and private records
+*.db
+*.sqlite
+*.sqlite3
+
+# Secret keys
+shg_secret_key.txt
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Backups
+*backup*
+*.bak
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
